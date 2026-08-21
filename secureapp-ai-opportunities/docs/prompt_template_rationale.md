@@ -2,38 +2,88 @@
 
 ## 1. Login Anomaly Detection
 
-This prompt is designed to detect suspicious login activity by comparing current login information with historical user behavior.
+### Purpose
 
-The structured output makes the AI response consistent and easier for security systems or administrators to interpret. The AI provides a risk level and recommendation but does not directly grant or deny access.
+The first prompt detects suspicious login attempts by comparing the current login with the user's historical behavior.
 
-This is important because authentication decisions should remain under deterministic security controls such as MFA and security policies.
+### Why These Inputs Were Selected
+
+Location, IP address, device, login time, and failed attempts can reveal unusual authentication activity. Historical behavior provides a baseline for identifying changes.
+
+### Why the Output Is Structured
+
+The prompt requires a risk level, risk factors, recommended action, and explanation. This makes the response consistent and easier for security administrators or downstream systems to interpret.
+
+### Security Consideration
+
+The AI does not directly approve or reject a login. It can recommend MFA or security review, while the existing authentication and security policies remain responsible for enforcement.
+
+---
 
 ## 2. User Behavior Analysis
 
-This prompt focuses on activity after successful authentication.
+### Purpose
 
-A compromised account may still pass normal authentication, so monitoring user behavior provides an additional security layer. The prompt analyzes unusual resource access, activity patterns, and data usage.
+Successful authentication does not guarantee that the account is being used legitimately. This prompt analyzes activity after login to identify suspicious behavior.
 
-The AI produces a risk assessment and recommended action while leaving the final decision to the security system or administrator.
+### Why These Inputs Were Selected
+
+The user's role, normal resources, access times, request frequency, and recently accessed data help determine whether current behavior is consistent with the user's normal responsibilities.
+
+### Why the Output Is Structured
+
+The output separates behavior status, risk level, suspicious activities, explanation, and recommended action. This allows security teams to understand what the AI detected and why.
+
+### Security Consideration
+
+The AI must not directly block users or modify permissions. Its output is advisory and should be evaluated by security policies or authorized administrators.
+
+---
 
 ## 3. AI-Assisted Access Review
 
-This prompt helps administrators identify excessive or unnecessary permissions.
+### Purpose
 
-It compares user roles, permissions, and access history to identify possible violations of the least-privilege principle. It can reduce the manual effort required during access reviews.
+The third prompt helps administrators identify excessive, unused, or inappropriate permissions.
 
-The AI only recommends changes. Permission modifications remain under administrator control and RBAC enforcement.
+### Why These Inputs Were Selected
 
-## Overall Design Principles
+User roles, assigned permissions, access history, and resources used provide the information required to compare actual access with expected job responsibilities.
 
-All three prompts follow the same structure:
+### Why the Output Is Structured
 
-1. Context
-2. Clear AI instructions
-3. Relevant input factors
-4. Defined output format
-5. Security constraints
+The template separates excessive permissions, unused permissions, sensitive access, risk level, and recommended action. This makes access reviews more systematic.
 
-This structure improves consistency, reduces ambiguous responses, and makes the prompts easier to evaluate.
+### Security Consideration
 
-AI is used for analysis and recommendations rather than directly enforcing security decisions.
+The AI cannot directly grant or revoke permissions. Final authorization decisions remain with the RBAC system and authorized administrators.
+
+---
+
+# Overall Prompt Design Rationale
+
+All three templates follow a common structure:
+
+1. Scenario and context
+2. Input information
+3. Clear AI role
+4. Step-by-step instructions
+5. Required output format
+6. Security constraints
+
+This structure improves clarity and consistency while reducing ambiguous AI responses.
+
+The templates also follow an important cybersecurity principle: AI should assist with detection, analysis, and recommendations, while deterministic security controls remain responsible for authentication and authorization enforcement.
+
+---
+
+# Revision Based on Feedback
+
+The templates were refined to address potential ambiguity by:
+
+- Adding explicit input fields
+- Defining fixed output categories
+- Adding explanations for AI recommendations
+- Separating AI analysis from security enforcement
+- Adding security constraints to every prompt
+- Using authentication and access-control scenarios directly relevant to SecureApp
