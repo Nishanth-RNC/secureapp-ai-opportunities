@@ -114,3 +114,93 @@ All three templates are designed as decision-support tools rather than enforceme
 | Access Permission Review | Excessive permissions | Identify access that may need review |
 
 These templates connect AI capabilities directly to SecureApp's identified security weaknesses while keeping final security enforcement under deterministic controls.
+
+# Task 4 — Build LLM Integration
+
+## Objective
+
+SecureApp integrates an LLM into its authentication workflow to provide intelligent security analysis.
+
+The implementation focuses on:
+
+- LLM API integration
+- FastAPI middleware
+- Rate limiting
+- Error handling
+- Automated testing
+- Security controls
+
+## Implementation
+
+The application contains:
+
+### LLM Client
+
+`app/llm_client.py`
+
+Responsible for communicating with the LLM API and analyzing login risk.
+
+### Rate Limiting Middleware
+
+`app/middleware.py`
+
+Limits the number of requests from each client to prevent excessive API usage.
+
+### FastAPI Application
+
+`app/main.py`
+
+Provides the authentication analysis endpoint.
+
+### Tests
+
+`tests/test_middleware.py`
+
+Tests normal requests and rate-limit behavior.
+
+### Documentation
+
+`docs/llm_integration.md`
+
+Describes the architecture, security controls, error handling, rate limiting, testing, limitations, and future improvements.
+
+## Running the Application
+
+Install dependencies:
+
+pip install -r requirements.txt
+
+Create a `.env` file containing:
+
+OPENAI_API_KEY=your_api_key
+
+Run the server:
+
+uvicorn app.main:app --reload
+
+The API will be available at:
+
+http://127.0.0.1:8000
+
+FastAPI documentation:
+
+http://127.0.0.1:8000/docs
+
+## Running Tests
+
+Run:
+
+pytest
+
+## Security Design
+
+The LLM only provides analysis and recommendations.
+
+It cannot:
+
+- Grant access
+- Revoke access
+- Bypass MFA
+- Generate authentication secrets
+
+Final access decisions remain under deterministic application policies.
