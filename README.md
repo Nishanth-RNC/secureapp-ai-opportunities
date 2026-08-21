@@ -57,3 +57,22 @@ This repository is a design and analysis deliverable. It does not implement prod
 - NIST Cybersecurity Framework 2.0
 - NIST Digital Identity Guidelines / SP 800-63B-4
 - CISA guidance on multifactor authentication
+
+## Task 3 — Structured Prompt Templates
+
+The Task 3 deliverables are:
+
+1. `docs/task3_prompt_templates.md`
+   - Template 1 — Login Risk Analysis
+   - Template 2 — MFA Verification Assistance
+   - Template 3 — Access Permission Review
+
+2. `docs/prompt_template_rationale.md`
+   - Rationale for Template 1
+   - Rationale for Template 2
+   - Rationale for Template 3
+
+3. `submission/task3_learning_reflection.md`
+   - Approach
+   - Key learnings
+   - Challenges faced
