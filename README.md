@@ -76,3 +76,41 @@ The Task 3 deliverables are:
    - Approach
    - Key learnings
    - Challenges faced
+
+## Phase 1: Understand & Explore — Task 3
+
+### Structured Prompt Templates
+
+Task 3 defines three structured AI prompt templates for SecureApp's authentication and access-control scenarios.
+
+### Template 1 — Login Risk Analysis
+
+This template analyzes login activity such as IP address, location, device, login time, failed attempts, and previous login behavior. It helps identify suspicious logins that may indicate credential theft or account takeover.
+
+The AI produces a LOW, MEDIUM, or HIGH risk assessment and recommends actions such as MFA or security review. It does not directly approve or deny access.
+
+### Template 2 — MFA Verification Assistance
+
+This template evaluates MFA authentication attempts using the MFA method, attempt status, recent attempts, device information, and login risk score.
+
+It helps identify unusual MFA activity and recommends additional verification or security review. The AI cannot bypass MFA, generate MFA codes, or directly grant access.
+
+### Template 3 — Access Permission Review
+
+This template reviews user roles, assigned permissions, accessed resources, sensitive resources, and access history.
+
+It identifies excessive, unused, or inconsistent permissions and supports the principle of least privilege. The AI only provides recommendations; authorized administrators retain final control over permission changes.
+
+### Security Approach
+
+All three templates are designed as decision-support tools rather than enforcement mechanisms. Deterministic application controls such as MFA, RBAC, authorization policies, and administrator approval remain responsible for security decisions.
+
+### Real-World Security Applications
+
+| Template | Security Problem | AI Role |
+|---|---|---|
+| Login Risk Analysis | Account takeover | Detect unusual login behavior |
+| MFA Verification Assistance | Suspicious authentication attempts | Analyze MFA-related risk |
+| Access Permission Review | Excessive permissions | Identify access that may need review |
+
+These templates connect AI capabilities directly to SecureApp's identified security weaknesses while keeping final security enforcement under deterministic controls.
